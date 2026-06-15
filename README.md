@@ -44,4 +44,4 @@ Groqの無料モデルの制限内に収めるため、1回の要約リクエス
 | `style.css` | デザイン（レイアウト・配色） |
 | `reset.css` | ブラウザ標準スタイルのリセット |
 | `app.js` | NDL API / Groq API連携、画面切り替えロジック |
-| `config.js` | Groq APIキー設定（要編集） |
+| `config.js` | Groq APIキー設定（リモートリポジトリ上は削除しています） |
