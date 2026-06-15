@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Before You Judge</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔍</text></svg>">
+    <link rel="stylesheet" href="reset.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="card">
+
+      <!-- 検索画面 -->
+      <section id="search-view" class="view">
+        <h1 class="app-title">Before You Judge</h1>
+        <p class="app-subtitle">議員名と質問で、発言の要約とソースをすぐ確認</p>
+
+        <form id="search-form" novalidate>
+          <label class="field-label" for="speaker-input">国会議員名</label>
+          <input
+            type="text"
+            id="speaker-input"
+            class="field-input"
+            placeholder="例：高市早苗"
+            autocomplete="off"
+            required
+          >
+
+          <label class="field-label" for="question-input">質問</label>
+          <input
+            type="text"
+            id="question-input"
+            class="field-input"
+            placeholder="例：物価高対策は？"
+            autocomplete="off"
+            required
+          >
+
+          <button type="submit" class="search-button">SEARCH</button>
+        </form>
+
+        <p id="search-message" class="search-message" hidden></p>
+      </section>
+
+      <!-- 結果画面 -->
+      <section id="result-view" class="view" hidden>
+        <button type="button" id="back-button" class="back-button">&larr; 検索に戻る</button>
+
+        <h1 id="result-speaker" class="speaker-name"></h1>
+        <p id="result-hashtag" class="keyword-tag"></p>
+
+        <div class="quote quote-open" aria-hidden="true">
+          <span class="quote-mark">&ldquo;</span>
+          <span class="quote-line"></span>
+        </div>
+
+        <h2 class="section-label">発言サマリー</h2>
+        <p class="summary-disclaimer">※ 過去の関連発言からAIが推測した要約であり、質問への直接の回答ではありません。</p>
+        <div class="summary-box">
+          <p id="summary-text" class="summary-text"></p>
+        </div>
+
+        <h2 class="section-label">発言ソース</h2>
+        <div id="source-list" class="source-list"></div>
+
+        <div class="quote quote-close" aria-hidden="true">
+          <span class="quote-line"></span>
+          <span class="quote-mark">&rdquo;</span>
+        </div>
+      </section>
+
+      <!-- ローディング表示 -->
+      <div id="loading-overlay" class="loading-overlay" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <p>検索中です…</p>
+      </div>
+
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
